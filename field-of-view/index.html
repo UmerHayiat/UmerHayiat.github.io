@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a 50mm Lens Sees at 3 Metres on Full-Frame | The Yield Grid</title>
+<meta name="description" content="A 50 mm lens on a full-frame camera at 3 metres frames 2.16 metres wide. The exact angles, scene size and DORI rating, worked out step by step.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;color:#1c1c1c;max-width:720px;margin:0 auto;padding:24px 18px;background:#fff}
+h1{font-size:1.7em;line-height:1.25;margin:.4em 0 .6em}
+h2{font-size:1.25em;margin:1.6em 0 .5em;border-bottom:1px solid #e3e3e3;padding-bottom:.3em}
+table{border-collapse:collapse;width:100%;margin:.8em 0}
+th,td{border:1px solid #d8d8d8;padding:7px 10px;text-align:left;font-size:.95em}
+th{background:#f4f4f4}
+code{background:#f4f4f4;padding:1px 5px;border-radius:4px;font-size:.92em}
+a{color:#0b6e3f}
+footer{margin-top:2.5em;padding-top:1em;border-top:1px solid #e3e3e3;color:#666;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>What a 50mm Lens Sees at 3 Metres on Full-Frame</h1>
+<p>Stand three metres from a subject with a 50&nbsp;mm lens on a full-frame camera and the frame is not a guess. It is 2.16 metres wide and 1.44 metres tall, and at 1080p that is sharp enough to identify a face. The same sensor with a 24&nbsp;mm lens at ten metres frames a 15-metre-wide scene instead, and the identification rating drops to recognition. Field of view is the difference between framing the shot you planned and cropping the shot you got.</p>
+<p>This page works the two cases out in full, using the same formulas as the calculator: horizontal and vertical angles from the sensor size and focal length, scene size from similar triangles, and the IEC 62676-4 DORI pixel-density tiers.</p>
+<h2>Case 1: 50 mm lens, full-frame, 3.00 m</h2>
+<p>Sensor 36.0 &times; 24.0 mm, focal length 50.0 mm, subject distance 3.00 m (9.84 ft).</p>
+<table>
+<tr><th>Result</th><th>Value</th></tr>
+<tr><td>Horizontal field of view</td><td>39.6&deg;</td></tr>
+<tr><td>Vertical field of view</td><td>27.0&deg;</td></tr>
+<tr><td>Scene width</td><td>2.16 m (7.09 ft)</td></tr>
+<tr><td>Scene height</td><td>1.44 m (4.72 ft)</td></tr>
+<tr><td>Scene diagonal</td><td>2.60 m</td></tr>
+<tr><td>Scene area</td><td>3.11 m&sup2;</td></tr>
+<tr><td>1080p DORI rating</td><td>888.9 PPM &mdash; Identify</td></tr>
+<tr><td>Crop factor</td><td>1.00</td></tr>
+</table>
+<p>The arithmetic: HFOV = 2 &times; atan(36.0 / 100) = 2 &times; 19.80&deg; = 39.6&deg;. VFOV = 2 &times; atan(24.0 / 100) = 2 &times; 13.50&deg; = 27.0&deg;. Scene width = 3.00 &times; 36.0 / 50.0 = 2.16 m. Scene height = 3.00 &times; 24.0 / 50.0 = 1.44 m. Pixel density = 1920 / 2.16 = 888.9 pixels per metre, which clears the 250 PPM Identify floor with room to spare.</p>
+<h2>Case 2: 24 mm lens, full-frame, 10.00 m</h2>
+<p>Same sensor, wider lens, longer distance.</p>
+<table>
+<tr><th>Result</th><th>Value</th></tr>
+<tr><td>Horizontal field of view</td><td>73.7&deg;</td></tr>
+<tr><td>Vertical field of view</td><td>53.1&deg;</td></tr>
+<tr><td>Scene width</td><td>15.00 m (49.21 ft)</td></tr>
+<tr><td>Scene height</td><td>10.00 m (32.81 ft)</td></tr>
+<tr><td>Scene diagonal</td><td>18.03 m</td></tr>
+<tr><td>Scene area</td><td>150.00 m&sup2;</td></tr>
+<tr><td>1080p DORI rating</td><td>128.0 PPM &mdash; Recognize</td></tr>
+</table>
+<p>HFOV = 2 &times; atan(36.0 / 48) = 2 &times; 36.87&deg; = 73.7&deg;. Scene width = 10.00 &times; 36.0 / 24.0 = 15.00 m. Pixel density = 1920 / 15.00 = 128.0 PPM, which clears the 125 PPM Recognize floor but not Identify. The frame is seven times wider than Case 1, and that width is paid for in detail.</p>
+<h2>The formulas</h2>
+<p><code>HFOV = 2 &times; atan(sensor width / (2 &times; focal length)) &times; (180 / &pi;)</code></p>
+<p><code>VFOV = 2 &times; atan(sensor height / (2 &times; focal length)) &times; (180 / &pi;)</code></p>
+<p><code>Scene width = distance &times; sensor width / focal length</code></p>
+<p><code>Scene height = distance &times; sensor height / focal length</code></p>
+<p><code>Pixel density (PPM) = horizontal pixels / scene width in metres</code></p>
+<p>Angles are shown to one decimal place, scene sizes to two decimals, crop factor to two decimals. Standards: ISO 12233 &amp; IEC 62676-4.</p>
+<h2>DORI tiers (IEC 62676-4)</h2>
+<table>
+<tr><th>Tier</th><th>Pixels per metre</th><th>Meaning</th></tr>
+<tr><td>Identify</td><td>&ge; 250</td><td>A face or licence plate can be identified</td></tr>
+<tr><td>Recognize</td><td>&ge; 125</td><td>A person can be recognised</td></tr>
+<tr><td>Observe</td><td>&ge; 62.5</td><td>Movement and clothing can be observed</td></tr>
+<tr><td>Detect</td><td>&ge; 25</td><td>A person can be detected</td></tr>
+</table>
+<h2>Run your own numbers</h2>
+<p>Change the sensor, lens or distance and get the exact angles and scene size from the free calculator at <a href="https://theyieldgrid.com/field-of-view-calculator/">The Yield Grid</a>.</p>
+<footer>The Yield Grid &mdash; free gardening, farming &amp; applied science calculators. Every number verified, every tool free.</footer>
+</body>
+</html>
